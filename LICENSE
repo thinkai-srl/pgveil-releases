@@ -1,0 +1,15 @@
+pgveil Commercial Binary & Public Releases License Notice
+Copyright (c) 2026 THINK AI S.R.L. All rights reserved.
+
+1. Compiled `pgveil` CLI binaries and container images distributed via Releases
+   are proprietary software governed by the pgveil Master Services Agreement (MSA):
+   https://pgveil.com/en/terms
+
+   Reverse engineering, decompilation (except where expressly permitted by
+   mandatory EU law), unauthorized redistribution, or circumvention of
+   attestation/licensing controls is prohibited.
+
+2. Companion SDKs (`@pgveil/sdk`, `@pgveil/policy`, `@pgveil/mcp`, `pgveil` Python,
+   `Pgveil.Sdk` .NET) are separately licensed under the MIT License as stated in
+   each respective package manifest. The WordPress/WooCommerce staging plugin is
+   separately licensed under GPL-2.0-or-later.
