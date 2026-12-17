@@ -1,0 +1,36 @@
+﻿apiVersion: v1
+entries:
+  pgveil-worker:
+    - apiVersion: v2
+      appVersion: "1.6.1"
+      created: "2026-12-17T08:44:44Z"
+      description: Distroless non-root (UID 65532) pgveil Two-Plane data masking, FK-safe subsetting, HIPAA/DORA/GDPR PII compliance & StrictPIIGuard (Exit Code 10) CronJob for EKS, GKE, and AKS with BYOK KMS.
+      digest: "ce77f5987d76ec5ef32807c3c8ecd66d661303a5eb4ca29d7e868fe8bb30c072"
+      home: https://pgveil.com/en/integrations/ephemeral-devops
+      icon: https://pgveil.com/favicon.svg
+      keywords:
+        - pgveil
+        - gdpr
+        - dora
+        - hipaa
+        - ccpa
+        - nfadp
+        - data-masking
+        - pii
+        - postgresql
+        - sql-server
+        - azure-sql
+        - mysql
+        - security
+      maintainers:
+        - email: support@pgveil.com
+          name: THINK AI S.R.L.
+          url: https://pgveil.com
+      name: pgveil-worker
+      sources:
+        - https://github.com/thinkai-srl/pgveil-releases
+      type: application
+      urls:
+        - https://thinkai-srl.github.io/pgveil-releases/pgveil-worker-1.1.0.tgz
+      version: 1.1.0
+generated: "2026-12-17T08:44:44Z"
