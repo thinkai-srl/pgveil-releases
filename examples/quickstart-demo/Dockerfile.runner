@@ -1,0 +1,14 @@
+ARG PGVEIL_IMAGE=ghcr.io/thinkai-srl/pgveil:latest
+
+FROM ${PGVEIL_IMAGE} AS pgveil-bin
+
+FROM node:20-alpine
+RUN apk add --no-cache postgresql16-client
+
+COPY --from=pgveil-bin /usr/local/bin/pgveil /usr/local/bin/pgveil
+
+WORKDIR /demo
+COPY masking.yaml verify-demo.mjs /demo/
+
+USER node
+ENTRYPOINT ["node", "/demo/verify-demo.mjs"]

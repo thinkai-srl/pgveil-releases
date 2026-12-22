@@ -1,0 +1,72 @@
+name: pgveil-quickstart-demo
+
+networks:
+  # Air-gapped internal network (no external internet gateway) to prove Zero-Egress & offline verification
+  pgveil_demo_airgap:
+    driver: bridge
+    internal: true
+
+services:
+  mock-control-plane:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./mock-control-plane.mjs:/app/mock-control-plane.mjs:ro
+    command: ["node", "/app/mock-control-plane.mjs"]
+    networks:
+      - pgveil_demo_airgap
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:18080/healthz"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  pg-source:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "AdminRootPass_NotUsedByCli!"
+      POSTGRES_DB: prod_db
+    networks:
+      - pgveil_demo_airgap
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d prod_db"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  pg-target:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: staging_writer
+      POSTGRES_PASSWORD: "StagingTargetPass_2026!"
+      POSTGRES_DB: staging_db
+    networks:
+      - pgveil_demo_airgap
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U staging_writer -d staging_db"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  verifier:
+    build:
+      context: .
+      dockerfile: Dockerfile.runner
+      args:
+        PGVEIL_IMAGE: "${PGVEIL_IMAGE:-ghcr.io/thinkai-srl/pgveil:latest}"
+    depends_on:
+      mock-control-plane:
+        condition: service_healthy
+      pg-source:
+        condition: service_healthy
+      pg-target:
+        condition: service_healthy
+    environment:
+      MOCK_CP_URL: "http://127.0.0.1:18080"
+      PGVEIL_HMAC_SECRET: "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+    network_mode: "service:mock-control-plane"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

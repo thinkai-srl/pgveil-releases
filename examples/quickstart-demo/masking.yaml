@@ -1,0 +1,83 @@
+# Declarative masking policy demonstrating:
+# - Self-referencing FK ancestor closure (employees.manager_id -> employees.id)
+# - 3-table cyclic FKs (customers <-> orders -> invoices -> customers)
+# - Format-preserving mathematical checksums (RO CNP Mod-11, EU IBAN Mod-97, PAN Luhn)
+# - JSONB path redaction and free-text PII scrubbing
+# - StrictPIIGuard fail-closed drift protection
+version: "1"
+dialect: postgres
+
+strict_pii_guard:
+  mode: fail_closed
+  honor_db_sensitivity_labels: true
+
+crypto:
+  hmac_secret_env: PGVEIL_HMAC_SECRET
+
+subsetting:
+  target_ratio: 0.40
+  roots:
+    - table: public.customers
+    - table: public.employees
+      where: "id IN (4, 5)"
+  passthrough_lookup_tables: []
+
+tables:
+  public.employees:
+    columns:
+      id:
+        strategy: preserve
+      manager_id:
+        strategy: preserve
+      full_name:
+        strategy: synthetic_name
+        locale: ro_RO
+      work_email:
+        strategy: hmac_email
+        domain: "masked-staging.pgveil.local"
+
+  public.customers:
+    columns:
+      id:
+        strategy: hmac_uuid
+      email:
+        strategy: hmac_email
+        domain: "masked-staging.pgveil.local"
+      ro_cnp:
+        strategy: preserve_format_ro_cnp
+      iban:
+        strategy: preserve_format_iban
+        country_prefix: RO
+      card_pan:
+        strategy: preserve_format_luhn
+        keep_prefix_digits: 6
+      profile_json:
+        strategy: json_paths
+        default_unmatched_leaf: redact
+        paths:
+          "$.phone": preserve_format_phone
+          "$.address": redact
+      primary_order_id:
+        strategy: preserve
+
+  public.orders:
+    columns:
+      id:
+        strategy: preserve
+      customer_id:
+        strategy: hmac_uuid
+      latest_invoice_id:
+        strategy: preserve
+      total_cents:
+        strategy: preserve
+
+  public.invoices:
+    columns:
+      id:
+        strategy: preserve
+      order_id:
+        strategy: preserve
+      billed_customer_id:
+        strategy: hmac_uuid
+      notes_free_text:
+        strategy: text_pii_redact
