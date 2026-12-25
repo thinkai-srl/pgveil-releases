@@ -1,36 +1,90 @@
 apiVersion: v1
 entries:
   pgveil-worker:
-    - apiVersion: v2
-      appVersion: "1.6.1"
-      created: "2026-12-17T08:44:44Z"
-      description: Distroless non-root (UID 65532) pgveil Two-Plane data masking, FK-safe subsetting, HIPAA/DORA/GDPR PII compliance & StrictPIIGuard (Exit Code 10) CronJob for EKS, GKE, and AKS with BYOK KMS.
-      digest: "ce77f5987d76ec5ef32807c3c8ecd66d661303a5eb4ca29d7e868fe8bb30c072"
-      home: https://pgveil.com/en/integrations/ephemeral-devops
-      icon: https://pgveil.com/favicon.svg
-      keywords:
-        - pgveil
-        - gdpr
-        - dora
-        - hipaa
-        - ccpa
-        - nfadp
-        - data-masking
-        - pii
-        - postgresql
-        - sql-server
-        - azure-sql
-        - mysql
-        - security
-      maintainers:
-        - email: support@pgveil.com
-          name: THINK AI S.R.L.
+  - annotations:
+      artifacthub.io/category: security
+      artifacthub.io/changes: |
+        - kind: fixed
+          description: Use the public ghcr.io/thinkai-srl/pgveil image and only flags that pgveil sync accepts.
+        - kind: fixed
+          description: Create the ServiceAccount that the CronJob uses.
+        - kind: changed
+          description: Signed attestation is off by default; when on, the Control Plane URL is passed to pgveil sync.
+      artifacthub.io/license: Commercial
+      artifacthub.io/links: |
+        - name: Website
           url: https://pgveil.com
-      name: pgveil-worker
-      sources:
-        - https://github.com/thinkai-srl/pgveil-releases
-      type: application
-      urls:
-        - https://thinkai-srl.github.io/pgveil-releases/pgveil-worker-1.1.0.tgz
-      version: 1.1.0
-generated: "2026-12-17T08:44:44Z"
+        - name: Documentation
+          url: https://pgveil.com/en/docs/ci-cd
+        - name: GitHub Action
+          url: https://github.com/marketplace/actions/pgveil-strictpiiguard-schema-drift-policy-gate
+    apiVersion: v2
+    appVersion: 1.8.2
+    created: "2026-12-26T00:22:21.695537+02:00"
+    description: Distroless non-root (UID 65532) pgveil Two-Plane data masking, FK-safe
+      subsetting, HIPAA/DORA/GDPR PII compliance & StrictPIIGuard (Exit Code 10) CronJob
+      for EKS, GKE, and AKS with BYOK KMS.
+    digest: 284c0830816beb961084659588b9192960b1be0b2d33d6fdefeec4751836801c
+    home: https://pgveil.com/en/integrations/ephemeral-devops
+    icon: https://pgveil.com/favicon.svg
+    keywords:
+    - pgveil
+    - gdpr
+    - dora
+    - hipaa
+    - ccpa
+    - nfadp
+    - data-masking
+    - pii
+    - postgresql
+    - sql-server
+    - azure-sql
+    - mysql
+    - oracle
+    - security
+    maintainers:
+    - email: support@pgveil.com
+      name: THINK AI S.R.L.
+      url: https://pgveil.com
+    name: pgveil-worker
+    sources:
+    - https://github.com/thinkai-srl/pgveil-releases
+    type: application
+    urls:
+    - https://thinkai-srl.github.io/pgveil-releases/pgveil-worker-1.2.0.tgz
+    version: 1.2.0
+  - apiVersion: v2
+    appVersion: 1.6.1
+    created: "2026-12-17T08:44:44Z"
+    description: Distroless non-root (UID 65532) pgveil Two-Plane data masking, FK-safe
+      subsetting, HIPAA/DORA/GDPR PII compliance & StrictPIIGuard (Exit Code 10) CronJob
+      for EKS, GKE, and AKS with BYOK KMS.
+    digest: ce77f5987d76ec5ef32807c3c8ecd66d661303a5eb4ca29d7e868fe8bb30c072
+    home: https://pgveil.com/en/integrations/ephemeral-devops
+    icon: https://pgveil.com/favicon.svg
+    keywords:
+    - pgveil
+    - gdpr
+    - dora
+    - hipaa
+    - ccpa
+    - nfadp
+    - data-masking
+    - pii
+    - postgresql
+    - sql-server
+    - azure-sql
+    - mysql
+    - security
+    maintainers:
+    - email: support@pgveil.com
+      name: THINK AI S.R.L.
+      url: https://pgveil.com
+    name: pgveil-worker
+    sources:
+    - https://github.com/thinkai-srl/pgveil-releases
+    type: application
+    urls:
+    - https://thinkai-srl.github.io/pgveil-releases/pgveil-worker-1.1.0.tgz
+    version: 1.1.0
+generated: "2026-12-26T00:22:21.6891536+02:00"
