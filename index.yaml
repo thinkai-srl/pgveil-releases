@@ -4,6 +4,57 @@ entries:
   - annotations:
       artifacthub.io/category: security
       artifacthub.io/changes: |
+        - kind: security
+          description: Use pgveil v1.8.4, a security release. The previous chart installed v1.8.2.
+        - kind: changed
+          description: Personal data in camelCase and numbered columns, such as EmailAddress or email1, is now detected. A run can stop with exit code 10 until masking.yaml covers those columns.
+      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/license: Commercial
+      artifacthub.io/links: |
+        - name: Website
+          url: https://pgveil.com
+        - name: Documentation
+          url: https://pgveil.com/en/docs/ci-cd
+        - name: GitHub Action
+          url: https://github.com/marketplace/actions/pgveil-strictpiiguard-schema-drift-policy-gate
+    apiVersion: v2
+    appVersion: 1.8.4
+    created: "2026-12-31T09:28:41.163777+02:00"
+    description: Distroless non-root (UID 65532) pgveil Two-Plane data masking, FK-safe
+      subsetting, HIPAA/DORA/GDPR PII compliance & StrictPIIGuard (Exit Code 10) CronJob
+      for EKS, GKE, and AKS with BYOK KMS.
+    digest: 665cae4594a6130fedb188714ad039351bf367f4831a5eed630c7f8505b72d2c
+    home: https://pgveil.com/en/integrations/ephemeral-devops
+    icon: https://pgveil.com/favicon.svg
+    keywords:
+    - pgveil
+    - gdpr
+    - dora
+    - hipaa
+    - ccpa
+    - nfadp
+    - data-masking
+    - pii
+    - postgresql
+    - sql-server
+    - azure-sql
+    - mysql
+    - oracle
+    - security
+    maintainers:
+    - email: support@pgveil.com
+      name: THINK AI S.R.L.
+      url: https://pgveil.com
+    name: pgveil-worker
+    sources:
+    - https://github.com/thinkai-srl/pgveil-releases
+    type: application
+    urls:
+    - https://thinkai-srl.github.io/pgveil-releases/pgveil-worker-1.2.1.tgz
+    version: 1.2.1
+  - annotations:
+      artifacthub.io/category: security
+      artifacthub.io/changes: |
         - kind: fixed
           description: Use the public ghcr.io/thinkai-srl/pgveil image and only flags that pgveil sync accepts.
         - kind: fixed
@@ -87,4 +138,4 @@ entries:
     urls:
     - https://thinkai-srl.github.io/pgveil-releases/pgveil-worker-1.1.0.tgz
     version: 1.1.0
-generated: "2026-12-26T00:22:21.6891536+02:00"
+generated: "2026-12-31T09:28:41.1529638+02:00"
