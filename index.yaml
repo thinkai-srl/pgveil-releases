@@ -3,23 +3,62 @@ entries:
   pgveil-worker:
   - annotations:
       artifacthub.io/category: security
-      artifacthub.io/changes: |
-        - kind: security
-          description: Use pgveil v1.8.4, a security release. The previous chart installed v1.8.2.
-        - kind: changed
-          description: Personal data in camelCase and numbered columns, such as EmailAddress or email1, is now detected. A run can stop with exit code 10 until masking.yaml covers those columns.
-      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/changes: "- kind: security\n  description: Refresh the pgveil\
+        \ v1.8.4 runtime to Distroless Debian 13 with updated CA certificates and\
+        \ time zone data.\n"
+      artifacthub.io/containsSecurityUpdates: 'true'
       artifacthub.io/license: Commercial
-      artifacthub.io/links: |
-        - name: Website
-          url: https://pgveil.com
-        - name: Documentation
-          url: https://pgveil.com/en/docs/ci-cd
-        - name: GitHub Action
-          url: https://github.com/marketplace/actions/pgveil-strictpiiguard-schema-drift-policy-gate
+      artifacthub.io/links: "- name: Website\n  url: https://pgveil.com\n- name: Documentation\n\
+        \  url: https://pgveil.com/en/docs/ci-cd\n- name: GitHub Action\n  url: https://github.com/marketplace/actions/pgveil-strictpiiguard-schema-drift-policy-gate\n"
     apiVersion: v2
     appVersion: 1.8.4
-    created: "2026-12-31T09:28:41.163777+02:00"
+    created: '2027-01-01T23:58:37.966068+00:00'
+    description: Distroless non-root (UID 65532) pgveil Two-Plane data masking, FK-safe
+      subsetting, HIPAA/DORA/GDPR PII compliance & StrictPIIGuard (Exit Code 10) CronJob
+      for EKS, GKE, and AKS with BYOK KMS.
+    digest: 95ba1827734fd47a0a854ebce359c0f73ab6cd5f58c13cbacae2db8bb0386535
+    home: https://pgveil.com/en/integrations/ephemeral-devops
+    icon: https://pgveil.com/favicon.svg
+    keywords:
+    - pgveil
+    - gdpr
+    - dora
+    - hipaa
+    - ccpa
+    - nfadp
+    - data-masking
+    - pii
+    - postgresql
+    - sql-server
+    - azure-sql
+    - mysql
+    - oracle
+    - security
+    maintainers:
+    - email: support@pgveil.com
+      name: THINK AI S.R.L.
+      url: https://pgveil.com
+    name: pgveil-worker
+    sources:
+    - https://github.com/thinkai-srl/pgveil-releases
+    type: application
+    urls:
+    - https://thinkai-srl.github.io/pgveil-releases/pgveil-worker-1.2.2.tgz
+    version: 1.2.2
+  - annotations:
+      artifacthub.io/category: security
+      artifacthub.io/changes: "- kind: security\n  description: Use pgveil v1.8.4,\
+        \ a security release. The previous chart installed v1.8.2.\n- kind: changed\n\
+        \  description: Personal data in camelCase and numbered columns, such as EmailAddress\
+        \ or email1, is now detected. A run can stop with exit code 10 until masking.yaml\
+        \ covers those columns.\n"
+      artifacthub.io/containsSecurityUpdates: 'true'
+      artifacthub.io/license: Commercial
+      artifacthub.io/links: "- name: Website\n  url: https://pgveil.com\n- name: Documentation\n\
+        \  url: https://pgveil.com/en/docs/ci-cd\n- name: GitHub Action\n  url: https://github.com/marketplace/actions/pgveil-strictpiiguard-schema-drift-policy-gate\n"
+    apiVersion: v2
+    appVersion: 1.8.4
+    created: '2026-12-31T09:28:41.163777+02:00'
     description: Distroless non-root (UID 65532) pgveil Two-Plane data masking, FK-safe
       subsetting, HIPAA/DORA/GDPR PII compliance & StrictPIIGuard (Exit Code 10) CronJob
       for EKS, GKE, and AKS with BYOK KMS.
@@ -54,24 +93,17 @@ entries:
     version: 1.2.1
   - annotations:
       artifacthub.io/category: security
-      artifacthub.io/changes: |
-        - kind: fixed
-          description: Use the public ghcr.io/thinkai-srl/pgveil image and only flags that pgveil sync accepts.
-        - kind: fixed
-          description: Create the ServiceAccount that the CronJob uses.
-        - kind: changed
-          description: Signed attestation is off by default; when on, the Control Plane URL is passed to pgveil sync.
+      artifacthub.io/changes: "- kind: fixed\n  description: Use the public ghcr.io/thinkai-srl/pgveil\
+        \ image and only flags that pgveil sync accepts.\n- kind: fixed\n  description:\
+        \ Create the ServiceAccount that the CronJob uses.\n- kind: changed\n  description:\
+        \ Signed attestation is off by default; when on, the Control Plane URL is\
+        \ passed to pgveil sync.\n"
       artifacthub.io/license: Commercial
-      artifacthub.io/links: |
-        - name: Website
-          url: https://pgveil.com
-        - name: Documentation
-          url: https://pgveil.com/en/docs/ci-cd
-        - name: GitHub Action
-          url: https://github.com/marketplace/actions/pgveil-strictpiiguard-schema-drift-policy-gate
+      artifacthub.io/links: "- name: Website\n  url: https://pgveil.com\n- name: Documentation\n\
+        \  url: https://pgveil.com/en/docs/ci-cd\n- name: GitHub Action\n  url: https://github.com/marketplace/actions/pgveil-strictpiiguard-schema-drift-policy-gate\n"
     apiVersion: v2
     appVersion: 1.8.2
-    created: "2026-12-26T00:22:21.695537+02:00"
+    created: '2026-12-26T00:22:21.695537+02:00'
     description: Distroless non-root (UID 65532) pgveil Two-Plane data masking, FK-safe
       subsetting, HIPAA/DORA/GDPR PII compliance & StrictPIIGuard (Exit Code 10) CronJob
       for EKS, GKE, and AKS with BYOK KMS.
@@ -104,4 +136,4 @@ entries:
     urls:
     - https://thinkai-srl.github.io/pgveil-releases/pgveil-worker-1.2.0.tgz
     version: 1.2.0
-generated: "2026-12-31T09:28:41.1529638+02:00"
+generated: '2027-01-01T23:58:37.966068+00:00'
